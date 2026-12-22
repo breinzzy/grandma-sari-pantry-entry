@@ -1,5 +1,9 @@
 # GRANDMA SARI'S PANTRY — 1 room, 3 locks, 4 courses, 6 grandchildren, 13 jars
 
+[![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/breinzzy/grandma-sari-pantry-entry/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/breinzzy/grandma-sari-pantry-entry/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+
 A complete escape room game in a single sunlit frame. You are locked in
 Grandma Sari's pantry before breakfast; her rules are written on every jar,
 and thirteen jars sit on twelve shelves.
