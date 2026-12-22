@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRANDMA SARI'S PANTRY — 1 room, 3 locks, 4 courses, 6 grandchildren, 13 jars</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;background:#0b0e14;font-family:Georgia,'Times New Roman',serif;color:#f3e5c3}
+  #scene{position:fixed;inset:0} canvas{display:block}
+  .bar{position:fixed;left:0;right:0;display:flex;align-items:center;gap:14px;padding:8px 16px;background:linear-gradient(180deg,rgba(10,8,6,.92),rgba(10,8,6,.78));border-bottom:2px solid #b08a3e;z-index:5}
+  #topbar{top:0;justify-content:space-between}
+  #title{font-size:21px;letter-spacing:2px;color:#ffd98a;white-space:nowrap}
+  #title small{display:block;font-size:11px;letter-spacing:3px;color:#c9b083}
+  .stat{text-align:center;min-width:74px}.stat b{display:block;font-size:19px;color:#fff2d5}.stat span{font-size:10px;letter-spacing:2px;color:#c9b083}
+  #locks{position:fixed;right:14px;top:86px;z-index:5;display:flex;flex-direction:column;gap:7px}
+  .lockchip{background:rgba(16,12,8,.88);border:1px solid #b08a3e;border-left:6px solid #c0392b;padding:7px 11px;font-size:13px;letter-spacing:1px;min-width:196px}
+  .lockchip.open{border-left-color:#57c785}.lockchip b{color:#ffd98a}
+  #objective{position:fixed;left:14px;bottom:106px;z-index:5;max-width:430px;background:rgba(16,12,8,.88);border:1px solid #b08a3e;padding:9px 13px}
+  #objective b{color:#ffd98a;letter-spacing:2px;font-size:12px}#objective p{margin:3px 0 0;font-size:16px;line-height:1.35}
+  #journal{position:fixed;left:14px;top:86px;z-index:5;width:252px;background:linear-gradient(180deg,#f6ead0,#e8d5ab);color:#3a2a16;border:2px solid #8a6a30;padding:10px 13px;transform:rotate(-1.2deg);box-shadow:6px 8px 18px rgba(0,0,0,.55)}
+  #journal h3{margin:0 0 5px;font-size:13px;letter-spacing:2px}#journal ul{margin:0;padding-left:17px;font-size:13.5px;line-height:1.45}
+  #bottombar{bottom:0;top:auto;border-bottom:none;border-top:2px solid #b08a3e;justify-content:space-between}
+  #invlabel{font-size:11px;letter-spacing:3px;color:#c9b083;writing-mode:vertical-rl;transform:rotate(180deg)}
+  #inventory{display:flex;gap:9px;flex:1}
+  .item{background:#241a10;border:1px solid #b08a3e;color:#f3e5c3;padding:7px 11px;cursor:pointer;font-family:inherit;text-align:left}
+  .item b{display:block;font-size:14px}.item span{font-size:11px;color:#c9b083}.item.sel{outline:2px solid #ffd98a;background:#3a2a14}
+  .item.empty{opacity:.38;cursor:default}
+  button.act{background:#3a2a14;border:1px solid #ffd98a;color:#ffd98a;padding:10px 16px;font-family:inherit;font-size:15px;letter-spacing:1px;cursor:pointer}
+  button.act:disabled{opacity:.45;cursor:default}
+  .tag{position:fixed;z-index:4;transform:translate(-50%,-100%);background:rgba(12,9,6,.82);border:1px solid #b08a3e;color:#ffe9b8;font-size:11.5px;letter-spacing:1.5px;padding:3px 8px;pointer-events:none;white-space:nowrap}
+  #hover{position:fixed;z-index:6;pointer-events:none;background:#ffd98a;color:#241a10;font-size:14px;padding:4px 10px;display:none}
+  #panelwrap{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:rgba(5,4,3,.45)}
+  #panel{background:linear-gradient(180deg,#2b2013,#1a130b);border:3px solid #b08a3e;box-shadow:0 24px 60px rgba(0,0,0,.8);padding:22px 28px;max-width:760px;width:min(92vw,760px);text-align:center}
+  #panel h2{margin:0 0 4px;color:#ffd98a;letter-spacing:2px;font-size:26px}#panel .sub{color:#c9b083;margin:0 0 14px;font-size:15px;line-height:1.45}
+  .tumblers{display:flex;gap:16px;justify-content:center;margin:12px 0}
+  .tumbler{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .tumbler .digit{font-size:52px;background:#0e0b07;border:2px solid #b08a3e;width:74px;padding:6px 0;color:#ffe9b8}
+  .tumbler button,.pad button{background:#3a2a14;border:1px solid #b08a3e;color:#ffd98a;font-size:19px;padding:6px 0;width:74px;cursor:pointer;font-family:inherit}
+  .pad{display:grid;grid-template-columns:repeat(3,74px);gap:8px;justify-content:center;margin:12px 0}
+  .pad button{padding:11px 0;font-size:22px}
+  #codeview{font-size:40px;letter-spacing:14px;color:#7dffb0;background:#06130a;border:2px solid #2e6b45;padding:8px 0 8px 14px;min-height:64px}
+  #dial{width:210px;height:210px;border-radius:50%;margin:8px auto;background:radial-gradient(circle,#57452a 0,#2b2013 68%,#120d07 100%);border:6px solid #b08a3e;position:relative;cursor:pointer}
+  #dial .num{position:absolute;transform:translate(-50%,-50%);font-size:19px;color:#ffe9b8}
+  #dial .needle{position:absolute;left:50%;top:50%;width:5px;height:82px;background:#ffd98a;transform-origin:50% 0;border-radius:3px}
+  #dial .hub{position:absolute;left:50%;top:50%;width:34px;height:34px;border-radius:50%;background:#b08a3e;transform:translate(-50%,-50%)}
+  .choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin:14px 0}
+  .choice{background:#241a10;border:2px solid #6e5626;color:#f3e5c3;padding:13px;cursor:pointer;font-family:inherit;text-align:left}
+  .choice b{display:block;font-size:17px;color:#ffd98a;margin-bottom:4px}.choice span{font-size:13.5px;line-height:1.4;color:#d8c49a}
+  .choice.sel{border-color:#ffd98a;background:#3a2a14}
+  table.ledger{width:100%;border-collapse:collapse;background:#f6ead0;color:#3a2a16;font-size:16px}
+  table.ledger th,table.ledger td{border-bottom:1px solid #b89b62;padding:7px 10px;text-align:left}
+  .rowbtns{display:flex;gap:12px;justify-content:center;margin-top:16px}
+  #toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9;background:#ffd98a;color:#241a10;font-size:17px;padding:9px 20px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<header class="bar" id="topbar">
+  <div id="title">GRANDMA SARI'S PANTRY<small>1 ROOM · 3 LOCKS · 4 COURSES · 6 GRANDCHILDREN · 13 JARS</small></div>
+  <div class="stat"><b id="st-loop">1 / 4</b><span>COURSE</span></div>
+  <div class="stat"><b id="st-clock">02:47</b><span>SUPPER → 06:00</span></div>
+  <div class="stat"><b id="st-locks">0 / 3</b><span>LOCKS OPEN</span></div>
+  <div class="stat"><b id="st-clues">0 / 12</b><span>CLUES</span></div>
+  <div class="stat"><b id="st-keys">12 / 13</b><span>JARS SHELVED</span></div>
+</header>
+<aside id="journal"><h3>RECIPE JOURNAL</h3><ul id="journal-list"></ul></aside>
+<div id="locks"></div>
+<div id="objective"><b>OBJECTIVE</b><p id="objective-text"></p></div>
+<footer class="bar" id="bottombar">
+  <div id="invlabel">INVENTORY</div>
+  <div id="inventory"></div>
+  <button class="act" id="hint" disabled>HINT</button>
+  <button class="act" id="ledger-btn">RECIPE BOOK</button>
+</footer>
+<div id="hover"></div><div id="toast"></div>
+<div id="panelwrap"><div id="panel"></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
